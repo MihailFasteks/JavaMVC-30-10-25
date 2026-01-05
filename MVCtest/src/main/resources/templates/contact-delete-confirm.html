@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title></title>
+    <link rel="stylesheet" type="text/css" href="/css/form.css">
+</head>
+<body>
+<header></header>
+
+<form th:action="@{/contacts/delete/{id}(id=${contact.id})}" method="post" class="contact-form">
+    <div class="form-group">
+        <h1 class="page-title">Вы уверены?</h1>
+        <button type="submit" class="btn btn-primary" style="text-decoration: none;">Удалить</button>
+        <a th:href="@{/contacts}" class="btn btn-primary" style="">Отмена</a>
+    </div>
+    <div th:if="${error}" th:text="${error}" style="color:red;"></div>
+</form>
+</body>
+</html>
